@@ -11,4 +11,4 @@
 * Integrate EasyJSON to parse JSON (github.com/zerodha/easyjson)
 * Integrate Pflag for command line flags (github.com/spf13/pflag)
 * OIDC Support (github.com/coreos/go-oidc/ + golang.org/x/oauth2)
-* Database migration
+* Database migration (https://github.com/knadh/listmonk/blob/master/internal/migrations/v4.0.0.go)

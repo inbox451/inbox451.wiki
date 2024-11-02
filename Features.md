@@ -1,11 +1,11 @@
 ## E-mail testing platform
 
-This is the feature list for version 1.0 of mercury
+This is the feature list for version 1.0 of mercury:
 
-- Single organization
-- Single smtp domain (to eg: mailtest.example.org)
+- Single organization 
 - Ability to login with OpenID Connect (OAuth)
-- Multiple inboxes: 
+- Single smtp domain (to eg: mailtest.example.org)
+- Multiple inboxes
 - Multiple forwarding rules: matching sender, recipients (to, cc, bcc), subject) to given inbox
 - REST API Support
 - Message visualization using IMAP and Web View
@@ -14,6 +14,7 @@ This is the feature list for version 1.0 of mercury
 
 ## Questions
 
+- How do we manage assigning users to inboxes? When a user creates an inbox how does he tie it to a give team, can an inbox be created without being assigned to a team? 
 - Are e-mail alias the something as forward_rules? 
 
 ## Out of scope

@@ -21,7 +21,7 @@ This is the feature list for version 1.0 of mercury:
 
 ### User -> Team -> Inbox concept
 
-Here is the proposed solution for the current proposal
+Here is the proposed solution for the current proposal, the important are the models and not their individual fields at the moment.
 
 ```mermaid
 erDiagram

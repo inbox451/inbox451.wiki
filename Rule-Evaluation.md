@@ -49,3 +49,33 @@ sequenceDiagram
 
 5. **Message Storage**:
    - All processed emails are stored as messages within their respective inboxes for retrieval and further actions.
+
+## Structure
+
+**ForwardRule:**
+
+```go
+ type ForwardRule struct {
+    ID          string    `json:"id"`
+    InboxID     string    `json:"inbox_id"`
+    PatternType string    `json:"pattern_type"` // e.g., "endsWith", "contains"
+    PatternValue string   `json:"pattern_value"`
+    Priority    int       `json:"priority"`    // Lower number = higher priority
+    IsActive    bool      `json:"is_active"`
+}
+```
+
+Matching Function example:
+
+```go
+func matchRule(email Email, rule ForwardRule) bool {
+    switch rule.PatternType {
+    case "endsWith":
+        return strings.HasSuffix(email.Recipient, rule.PatternValue)
+    case "contains":
+        return strings.Contains(email.Recipient, rule.PatternValue)
+    default:
+        return false
+    }
+}
+```

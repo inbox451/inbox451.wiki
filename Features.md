@@ -46,7 +46,7 @@ erDiagram
         timestamp created_at
     }
     
-    TeamMember {
+    ProjectMember {
         uuid id
         uuid user_id
         uuid team_id

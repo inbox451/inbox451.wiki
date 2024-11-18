@@ -9,25 +9,25 @@ This is the feature list for version 1.0 of mercury:
 - Multiple forwarding rules: matching sender, recipients (to, cc, bcc), subject) to given inbox
 - REST API Support
 - Message visualization using IMAP and Web View
-- Team concept ties users to inboxes
+- Project concept ties users to inboxes
 
 
 ## Questions
 
-- How do we manage assigning users to inboxes? When a user creates an inbox how does he tie it to a give team, can an inbox be created without being assigned to a team? 
+- How do we manage assigning users to inboxes? When a user creates an inbox how does he tie it to a give project, can an inbox be created without being assigned to a team? 
 - Are e-mail alias the something as forward_rules? 
 
 ## ERD Diagram
 
-### User -> Team -> Inbox concept
+### User -> Project -> Inbox concept
 
 Here is the proposed solution for the current proposal, the important are the models and not their individual fields at the moment.
 
 ```mermaid
 erDiagram
-    User ||--o{ TeamMember : "belongs to"
-    Team ||--|{ TeamMember : "has"
-    Team ||--|{ Inbox : "owns"
+    User ||--o{ ProjectMember : "belongs to"
+    Project ||--|{ ProjectMember : "has"
+    Project ||--|{ Inbox : "owns"
     Inbox ||--|{ ForwardRule : "has"
     Inbox ||--|{ Message : "contains"
     
@@ -39,7 +39,7 @@ erDiagram
         timestamp created_at
     }
     
-    Team {
+    Project {
         uuid id
         string name
         string description

@@ -80,3 +80,16 @@ curl -X GET http://localhost:8080/api/projects/1/inboxes/1/messages \
   }
 }
 ```
+
+### Testing the "tag" feature
+
+Inbox451 supports e-mail tagging, lets test it, let's send an e-mail to `inbox.kermit@example.com` this e-mail should reach the `inbox@example.com` inbox. Tags allow you to add a suffix to the e-mail name portion (the part before the @) concatenated with a "." and the e-mail gets delivered to the inbox. This feature works similar to Googles "+" feature.
+
+> We use "." to separate the "tags" instead of "+" due to a concern that some production systems don't allow "+".
+
+swaks --to inbox.kermit@example.com \
+      --from sender@example.com \
+      --server localhost:1025 \
+      --header "Subject: Test Subject" \
+      --body "This is a test email."
+

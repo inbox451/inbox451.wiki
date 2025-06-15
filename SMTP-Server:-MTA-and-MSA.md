@@ -1,20 +1,24 @@
-Inbox451 supports receiving e-mails from external sources acting as Mail Transfer Agent (MTA) and allows users to connect to it's SMTP server and send e-mails to the platform registered inboxes acting as Mail Submission Agent (MSA).
+Inbox451 allows you to receive emails from external sources by acting as a Mail Transfer Agent (MTA). It also allows users to connect to its SMTP server to send emails to registered inboxes by acting as a Mail Submission Agent (MSA).
+
+This guide focuses on testing the MTA functionality using Inbox451's REST API and SMTP interface.
 
 
-## Testing Mail Transfer Agent (MTA) 
+## Testing Mail Transfer Agent (MTA)
 
-### Requirements
+### Prerequisites
 
-- Generate an API Token
-- Create a project and inbox (see setup)
+Before you start, make sure you have:
+
+- Generated an API Token
+- Created a Project and Inbox (see setup instructions below)
 
 ### Setup
 
-Let's use the API to create a Project and Inbox for testing the MTA feature.
+We'll use the API to create a Project and Inbox to test the MTA feature.
 
-### Creating the Project 
+#### Step 1: Create a Project
 
-Let's create a project to hold the inbox were we wish to receive e-mails.
+First, create a project to hold the inbox where you want to receive emails.
 
 ```shell
 curl -X POST http://localhost:8080/api/projects \
@@ -22,6 +26,8 @@ curl -X POST http://localhost:8080/api/projects \
   -H "Content-Type: application/json" \
   -d '{"name": "Test Project"}'
 ```
+
+Sample response:
 
 ```json
 {
@@ -32,10 +38,11 @@ curl -X POST http://localhost:8080/api/projects \
 }
 ```
 
-Now that we have a project created let's create a "inbox" inside it, we will be using "inbox@example.com".
+#### Step 2: Create an Inbox
 
-> Note: that this e-mail will need to match the allowed platform domains.
+Next, create an inbox within the project. In this example, we'll use `inbox@example.com` as the inbox email address.
 
+> Note: The email domain must belong to one of the platform's allowed domains.
 
 ```shell
 curl -X POST http://localhost:8080/api/projects/1/inboxes \
@@ -43,6 +50,14 @@ curl -X POST http://localhost:8080/api/projects/1/inboxes \
   -H "Content-Type: application/json" \
   -d '{"email": "inbox@example.com"}'
 ```
+
+
+***
+
+
+### Sending an Email
+
+Now that the inbox is ready, we can send a test email using any SMTP client. In this example, we'll use [swaks](https://www.jetmore.org/john/code/swaks/), a simple SMTP testing tool.
 
 ```shell
 swaks --to inbox@example.com \
@@ -52,11 +67,17 @@ swaks --to inbox@example.com \
       --body "This is a test email."
 ```
 
+### Retrieving Received Messages
+
+You can verify that the message was received using the API:
+
 ```shell
 curl -X GET http://localhost:8080/api/projects/1/inboxes/1/messages \
   -H "x-api-key: REPLACE_WITH_API_KEY" \
   -H "Content-Type: application/json"
 ```
+
+Sample response:
 
 ```json
 {
@@ -81,11 +102,16 @@ curl -X GET http://localhost:8080/api/projects/1/inboxes/1/messages \
 }
 ```
 
-### Testing the "tag" feature
+### Testing the Tag Feature
 
-Inbox451 supports e-mail tagging, lets test it, let's send an e-mail to `inbox.kermit@example.com` this e-mail should reach the `inbox@example.com` inbox. Tags allow you to add a suffix to the e-mail name portion (the part before the @) concatenated with a "." and the e-mail gets delivered to the inbox. This feature works similar to Googles "+" feature.
+Inbox451 supports email tagging, which allows you to add dynamic tags to email addresses simulating multiple delivery addresses.
 
-> We use "." to separate the "tags" instead of "+" due to a concern that some production systems don't allow "+", concerned that users are usign tags instead of providing their real e-mail address.
+You can add a tag by appending a `.` followed by the tag to the local part of the email address (before the `@`). For example, sending an email to `inbox.kermit@example.com` will deliver it to the `inbox@example.com` inbox, but the original recipient address (inbox.kermit@example.com) will be preserved.
+
+> Why `.` instead of `+`?
+> Some production systems block the use of `+` in email addresses, often as a policy to discourage users from using aliases. For broader compatibility, Inbox451 uses `.` to separate tags.
+
+#### Sending a Tagged Email
 
 ```shell
 swaks --to inbox.kermit@example.com \
@@ -95,13 +121,16 @@ swaks --to inbox.kermit@example.com \
       --body "This is a test email."
 ```
 
-Now let's see if the e-mail to `inbox.kermit@example.com` got delived to `inbox@example.com` inbox:
+#### Verifying Tagged Email Delivery
+
+Retrieve messages again to confirm that the tagged email has been delivered:
 
 ```shell
 curl -X GET http://localhost:8080/api/projects/1/inboxes/1/messages \
   -H "x-api-key: REPLACE_WITH_API_KEY" \
   -H "Content-Type: application/json"
 ```
+Sample response:
 
 ```json
 {

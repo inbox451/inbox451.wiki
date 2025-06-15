@@ -95,3 +95,45 @@ swaks --to inbox.kermit@example.com \
       --body "This is a test email."
 ```
 
+Now let's see if the e-mail to `inbox.kermit@example.com` got delived to `inbox@example.com` inbox:
+
+```shell
+curl -X GET http://localhost:8080/api/projects/1/inboxes/1/messages \
+  -H "x-api-key: REPLACE_WITH_API_KEY" \
+  -H "Content-Type: application/json"
+```
+
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "created_at": "2025-06-15T17:40:37.754332Z",
+      "updated_at": "2025-06-15T17:40:37.754332Z",
+      "inbox_id": 1,
+      "sender": "sender@example.com",
+      "receiver": "inbox@example.com",
+      "subject": "Test Subject",
+      "body": "This is a test email.\r\n\r\n\r\n",
+      "is_read": false
+    },
+    {
+      "id": 2,
+      "created_at": "2025-06-15T18:44:52.13803Z",
+      "updated_at": "2025-06-15T18:44:52.13803Z",
+      "inbox_id": 1,
+      "sender": "sender@example.com",
+      "receiver": "inbox.kermit@example.com",
+      "subject": "Test Subject",
+      "body": "This is a test email.\r\n\r\n\r\n",
+      "is_read": false
+    }
+  ],
+  "pagination": {
+    "total": 2,
+    "limit": 10,
+    "offset": 0
+  }
+}
+```
+

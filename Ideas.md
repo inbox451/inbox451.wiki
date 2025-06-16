@@ -26,6 +26,7 @@
 ## Backlog
 
 * [ ] SaaS 
+* [ ] UUID support instead of "int" for model id's?
 * [ ] OIDC: Auto-provision on-off flag: right now we don't auto-provison
 * [ ] Figure out a name!!!
 * [ ] Packaging HTML file (as PoC for FE) - https://github.com/knadh/stuffbin

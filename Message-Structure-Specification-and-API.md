@@ -20,7 +20,8 @@ The model includes:
   "headers": [],
   "spam_score": 0.0, 
   "spam_threshold": 5.0,
-  "spam_action": ""
+  "spam_action": "",
+  "attachments": [ {"name", "id", "mimetype"}, "id" ]
 }
 ```
 
@@ -59,6 +60,17 @@ GET /api/messages/{id}.text
 ```
 GET /api/messages/{id}.html
 ```
+
+### Attachments
+
+```
+GET /api/messages/{id}/attachments
+```
+
+```
+GET /api/messages/{id}/attachments/{id}
+```
+
 
 ### Can I Email
 

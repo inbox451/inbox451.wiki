@@ -1,16 +1,35 @@
 # Ideas Roadmap
 
-* [ ] Figure out a name!!!
-* [ ] Migrate Mux to Echo (https://github.com/labstack/echo)
+## Version 1.0
+
+* [x] Migrate Mux to Echo (https://github.com/labstack/echo)
 * [ ] Externalize SQL queries (https://github.com/knadh/goyesql)
 * [ ] Migrate to SQLX to support postgres (https://github.com/jmoiron/sqlx + github.com/lib/pq)
-* [ ] Docker support
-* [ ] GoReleaser (Linux, Mac)
+* [x] Docker support
+* [x] GoReleaser (Linux, Mac)
+* [x] Integrate Emersion's Go-Message (github.com/emersion/go-message)
+* [x] OIDC Support (github.com/coreos/go-oidc/ + golang.org/x/oauth2)
+* [x] Database migration (https://github.com/knadh/listmonk/blob/master/internal/migrations/v4.0.0.go)
+* [ ] Token: Encrypt Token at database level
+* [ ] Token: Return partial token at database level: 3 chars, and last' 2 chars for example
+* [ ] IMAP Support
+* [ ] SMTP: Mail Transfer Agent (MTA) Support
+* [ ] SMTP: Mail Submission Agent (MSA) Support
+
+## Version 2.0
+
+* [ ] OIDC: Auto-provision on-off flag: right now we don't auto-provison
+* [ ] Webhooks support: New e-mails
+
+## Backlog
+
+* [ ] Figure out a name!!!
 * [ ] Packaging HTML file (as PoC for FE) - https://github.com/knadh/stuffbin
-* [ ] Integrate Emersion's Go-Message (github.com/emersion/go-message)
 * [ ] Integrate EasyJSON to parse JSON (github.com/zerodha/easyjson)
 * [ ] Integrate Pflag for command line flags (github.com/spf13/pflag)
-* [ ] OIDC Support (github.com/coreos/go-oidc/ + golang.org/x/oauth2)
-* [ ] Database migration (https://github.com/knadh/listmonk/blob/master/internal/migrations/v4.0.0.go)
-* [ ] Webhooks support
-* [ ] Web Sockets support
+* [ ] Web Interface: Web Sockets support for pulling new messages
+* [ ] Message: Add SPAM report to e-mail message
+* [ ] Message: Add caniemail scoring to e-mail message - https://www.caniemail.com/
+
+
+

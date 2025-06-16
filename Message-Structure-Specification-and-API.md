@@ -47,18 +47,21 @@ The model includes:
 
 ```
 GET /api/messages/{id}.raw
+Content-Type: text/plain
 ```
 
 ### Text
 
 ```
 GET /api/messages/{id}.text
+Content-Type: text/plain
 ```
 
 ### HTML content
 
 ```
 GET /api/messages/{id}.html
+Content-Type: text/html
 ```
 
 ### Attachments

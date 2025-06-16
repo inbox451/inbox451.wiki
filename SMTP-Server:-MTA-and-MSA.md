@@ -108,7 +108,8 @@ Inbox451 supports email tagging, which allows you to add dynamic tags to email a
 
 You can add a tag by appending a `.` followed by the tag to the local part of the email address (before the `@`). For example, sending an email to `inbox.kermit@example.com` will deliver it to the `inbox@example.com` inbox, but the original recipient address (inbox.kermit@example.com) will be preserved.
 
-> Why `.` instead of `+`?
+> **Why `.` instead of `+`?**
+>
 > Some production systems block the use of `+` in email addresses, often as a policy to discourage users from using aliases. For broader compatibility, Inbox451 uses `.` to separate tags.
 
 #### Sending a Tagged Email

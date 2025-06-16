@@ -14,6 +14,7 @@ The model includes:
   "to": [],
   "cc": [],
   "bcc": [],
+  "reply_to": ""
   "headers": [],
   "spam_score": 0.0, 
   "spam_threshold": 5.0,

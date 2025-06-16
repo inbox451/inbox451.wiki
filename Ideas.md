@@ -3,6 +3,7 @@
 ## Version 1.0
 
 * [x] Migrate Mux to Echo (https://github.com/labstack/echo)
+* [ ] Web Interface
 * [ ] Externalize SQL queries (https://github.com/knadh/goyesql)
 * [ ] Migrate to SQLX to support postgres (https://github.com/jmoiron/sqlx + github.com/lib/pq)
 * [x] Docker support
@@ -16,9 +17,11 @@
 * [ ] SMTP: Mail Transfer Agent (MTA) Support
 * [ ] SMTP: Mail Submission Agent (MSA) Support
 * [ ] Official Helm Chart for Inbox451
+* [ ] Review License Model
 
 ## Version 2.0
 
+* [ ] SaaS 
 * [ ] OIDC: Auto-provision on-off flag: right now we don't auto-provison
 * [ ] Webhooks support: New e-mails
 

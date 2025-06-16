@@ -25,6 +25,7 @@
 
 ## Backlog
 
+* [ ] Testing: How to can we bootstrap the project, in order for it to be out of the box ready to used from a docker container?
 * [ ] SaaS 
 * [ ] UUID support instead of "int" for model id's?
 * [ ] OIDC: Auto-provision on-off flag: right now we don't auto-provison

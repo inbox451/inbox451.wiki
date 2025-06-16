@@ -1,5 +1,7 @@
 This document defines the internal structure and API representation of incoming email messages as processed by the service.
 
+> Following RFC - https://datatracker.ietf.org/doc/html/rfc6854
+
 The model includes:
 - the extracted structured data from the raw message
 - he evaluation outputs produced by processing rules (e.g: spam scoring, parsing)

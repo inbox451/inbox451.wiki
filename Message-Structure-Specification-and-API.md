@@ -1,0 +1,66 @@
+This document defines the internal structure and API representation of incoming email messages as processed by the service.
+
+The model includes:
+- the extracted structured data from the raw message
+- he evaluation outputs produced by processing rules (e.g: spam scoring, parsing)
+- all fields necessary to enable downstream processing, storage, filtering, and display
+
+```json
+{
+  "subject": "",
+  "raw": "",
+  "html": "",
+  "text": "",
+  "to": [],
+  "from": [],
+  "bcc": [],
+  "headers": [],
+  "spam_score": 0.0,   // spam score from 
+  "spam_threshold: 5.0
+  "spam_action": "" // e.g: "rejected", "accepted", "quarantine", etc
+}
+```
+
+## Extended e-mail analysis
+
+### Can I Email
+
+Can I Email (https://www.caniemail.com/) is a comprehensive database that tracks email client support for a wide range of HTML, CSS, and modern email features.
+
+
+
+```
+GET /api/messages/{id}/features
+```
+
+```json
+{
+  "message_id": "",
+  "features": {
+    "html_body": true,
+    "plain_text_body": true,
+    "css_inline_styles": true,
+    "css_media_queries": false,
+    "css_animations": false,
+    "external_images": true,
+    "embedded_images": true,
+    "background_images": false,
+    "web_fonts": false,
+    "amp": false,
+    "calendar_invite": false,
+    "encrypted_pgp": false,
+    "signed_s_mime": false
+  },
+  "evaluation": {
+    "overall_complexity": "low",
+    "potential_rendering_issues": [
+      "CSS media queries not supported",
+      "Background images not supported"
+    ]
+  },
+  "reference": {
+    "caniemail_version": "2025.06.16",
+    "reference_url": "https://www.caniemail.com/features/"
+  }
+}
+```

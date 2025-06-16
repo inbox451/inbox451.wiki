@@ -8,20 +8,41 @@ The model includes:
 ```json
 {
   "subject": "",
-  "raw": "",
   "html": "",
   "text": "",
   "to": [],
   "from": [],
   "bcc": [],
   "headers": [],
-  "spam_score": 0.0,   // spam score from 
+  "spam_score": 0.0, 
   "spam_threshold: 5.0
-  "spam_action": "" // e.g: "rejected", "accepted", "quarantine", etc
+  "spam_action": ""
 }
 ```
 
-## Extended e-mail analysis
+| Field | Description |
+|------------|-------------|
+| subject| e-mail subject |
+
+## Extended API features
+
+### RAW
+
+```
+GET /api/messages/{id}.raw
+```
+
+### Text
+
+```
+GET /api/messages/{id}.text
+```
+
+### HTML content
+
+```
+GET /api/messages/{id}.html
+```
 
 ### Can I Email
 

@@ -180,7 +180,9 @@ swaks --to inbox.kermit@example.com \
       --body "This is a test email." \
       --auth PLAIN \
       --auth-user REPLACE_WITH_USERNAME \
-      --auth-password REPLACE_WITH_API_KEY
+      --auth-password REPLACE_WITH_API_KEY \
+      --tls
+      --tls-allow-unauth
 ```
 
 ```text
@@ -216,4 +218,8 @@ swaks --to inbox.kermit@example.com \
  -> QUIT
 <-  221 2.0.0 Bye
 ```
+
+
+## TLS via SMTPLTS
+
 

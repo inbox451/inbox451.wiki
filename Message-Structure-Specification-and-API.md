@@ -10,8 +10,9 @@ The model includes:
   "subject": "",
   "html": "",
   "text": "",
-  "to": [],
   "from": [],
+  "to": [],
+  "cc": [],
   "bcc": [],
   "headers": [],
   "spam_score": 0.0, 
@@ -23,6 +24,18 @@ The model includes:
 | Field | Description |
 |------------|-------------|
 | subject| e-mail subject |
+| html| e-mail subject |
+| text| e-mail subject |
+| from| e-mail sender |
+| to| e-mail recipients  |
+| cc| e-mail cc |
+| bcc| e-mail bcc |
+| headers | e-mail headers | 
+| spam_score | email spam score |
+| spam_threshold | at what value of the score we would considered the e-mail spam |
+| spam_action| the action taken by the SMTP receiver, e.g: reject, accept, quarantine, etc |
+
+- `spam_score`, `spam_threshold` and `spam_action` would require integration with a SPAM report tool
 
 ## Extended API features
 

@@ -167,3 +167,53 @@ Sample response:
 }
 ```
 
+## Message Submission Agent (MSA)
+
+Inbox451 SMTP Message Submission Agent `REQUIRES` [PLAIN](https://datatracker.ietf.org/doc/html/rfc4616) authentication.
+
+
+```shell
+swaks --to inbox.kermit@example.com \
+      --from sender@example.com \
+      --server localhost:587 \
+      --header "Subject: Test Subject" \
+      --body "This is a test email." \
+      --auth PLAIN \
+      --auth-user REPLACE_WITH_USERNAME \
+      --auth-password REPLACE_WITH_API_KEY
+```
+
+```text
+<-  220 smtp.example.com ESMTP Service Ready
+ -> EHLO smtp-example-com
+<-  250-Hello lis-m0230
+<-  250-PIPELINING
+<-  250-8BITMIME
+<-  250-ENHANCEDSTATUSCODES
+<-  250-CHUNKING
+<-  250-AUTH PLAIN
+<-  250 SIZE
+ -> AUTH PLAIN <redacted token>
+<-  235 2.0.0 Authentication succeeded
+ -> MAIL FROM:<sender@example.com>
+<-  250 2.0.0 Roger, accepting mail from <sender@example.com>
+ -> RCPT TO:<inbox.kermit@example.com>
+<-  250 2.0.0 I'll make sure <inbox.kermit@example.com> gets this
+ -> DATA
+<-  354 Go ahead. End your data with <CR><LF>.<CR><LF>
+ -> Date: Mon, 16 Jun 2025 11:05:14 +0100
+ -> To: inbox.kermit@example.com
+ -> From: sender@example.com
+ -> Subject: Test Subject
+ -> Message-Id: <20250616110514.066819@smtp-example-com>
+ -> X-Mailer: swaks v20240103.0 jetmore.org/john/code/swaks/
+ ->
+ -> This is a test email.
+ ->
+ ->
+ -> .
+<-  250 2.0.0 OK: queued
+ -> QUIT
+<-  221 2.0.0 Bye
+```
+

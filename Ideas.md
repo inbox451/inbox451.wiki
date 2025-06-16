@@ -35,6 +35,7 @@
 * [ ] Message: Add SPAM report to e-mail message (see [Rspamd](https://rspamd.com), [spamassassin](https://spamassassin.apache.org), etc)
 * [ ] Message: Add caniemail scoring to e-mail message - https://www.caniemail.com/
 * [ ] Security: Spf, dkim support, dmark
+* [ ] Message: detect broken links, spelling, and images in email content
 
 
 

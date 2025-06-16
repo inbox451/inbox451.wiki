@@ -32,7 +32,7 @@
 * [ ] Integrate EasyJSON to parse JSON (github.com/zerodha/easyjson)
 * [ ] Integrate Pflag for command line flags (github.com/spf13/pflag)
 * [ ] Web Interface: Web Sockets support for pulling new messages
-* [ ] Message: Add SPAM report to e-mail message
+* [ ] Message: Add SPAM report to e-mail message (see [Rspamd](https://rspamd.com), [spamassassin](https://spamassassin.apache.org), etc)
 * [ ] Message: Add caniemail scoring to e-mail message - https://www.caniemail.com/
 
 

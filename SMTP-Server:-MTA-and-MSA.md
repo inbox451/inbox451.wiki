@@ -181,7 +181,7 @@ swaks --to inbox.kermit@example.com \
       --auth PLAIN \
       --auth-user REPLACE_WITH_USERNAME \
       --auth-password REPLACE_WITH_API_KEY \
-      --tls
+      --tls \
       --tls-allow-unauth
 ```
 

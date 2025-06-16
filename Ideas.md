@@ -15,6 +15,7 @@
 * [ ] IMAP Support
 * [ ] SMTP: Mail Transfer Agent (MTA) Support
 * [ ] SMTP: Mail Submission Agent (MSA) Support
+* [ ] Official Helm Chart for Inbox451
 
 ## Version 2.0
 

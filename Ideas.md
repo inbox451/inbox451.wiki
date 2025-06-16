@@ -21,12 +21,12 @@
 
 ## Version 2.0
 
-* [ ] SaaS 
 * [ ] OIDC: Auto-provision on-off flag: right now we don't auto-provison
 * [ ] Webhooks support: New e-mails
 
 ## Backlog
 
+* [ ] SaaS 
 * [ ] Figure out a name!!!
 * [ ] Packaging HTML file (as PoC for FE) - https://github.com/knadh/stuffbin
 * [ ] Integrate EasyJSON to parse JSON (github.com/zerodha/easyjson)

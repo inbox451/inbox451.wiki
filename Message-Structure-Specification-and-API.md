@@ -21,7 +21,7 @@ The model includes:
   "spam_score": 0.0, 
   "spam_threshold": 5.0,
   "spam_action": "",
-  "attachments": [ {"name", "id", "mimetype"}, "id" ]
+  "has_attachements": true
 }
 ```
 
